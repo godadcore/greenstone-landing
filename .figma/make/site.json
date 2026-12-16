@@ -1,1 +1,11 @@
-{}
+{
+  "title": "Greenstone Agriculture - Pure Nigerian Moringa",
+  "description": "Cold-pressed moringa oil, organic leaf powder, and herbal teas sourced from Nigerian farms and crafted for daily wellness.",
+  "language": "en",
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "robots": {
+    "index": true
+  }
+}
