@@ -143,15 +143,12 @@ export default function App() {
             </button>
             <button
               type="button"
-              aria-label={menu ? "Close navigation" : "Open navigation"}
               aria-expanded={menu}
               aria-controls="mobile-nav"
               onClick={() => setMenu(open => !open)}
-              className="relative z-50 flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-lg border border-[#dfe7dd] bg-white text-greenstone md:hidden"
+              className="relative z-50 min-h-11 min-w-11 cursor-pointer rounded-lg border border-[#dfe7dd] bg-white px-2 text-sm font-semibold text-greenstone md:hidden"
             >
-              <span className={`block h-[1.5px] w-5 origin-center rounded-full bg-current transition-transform duration-300 ease-out ${menu ? "translate-y-[6.5px] rotate-45" : ""}`} />
-              <span className={`block h-[1.5px] w-5 rounded-full bg-current transition-opacity duration-200 ${menu ? "opacity-0" : "opacity-100"}`} />
-              <span className={`block h-[1.5px] w-5 origin-center rounded-full bg-current transition-transform duration-300 ease-out ${menu ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
+              {menu ? "Close" : "Menu"}
             </button>
           </div>
         </div>
