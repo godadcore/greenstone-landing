@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@font-face { font-family: "Antonio:Regular"; src: url("https://static.figma.com/font/Antonio_wght__1") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cabin:SemiBold"; src: url("https://static.figma.com/font/Cabin_wdth_wght__1") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: "Farro:Medium"; src: url("https://static.figma.com/font/Farro-Medium_1") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist:Medium"; src: url("https://static.figma.com/font/Geist_wght__1") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist:SemiBold"; src: url("https://static.figma.com/font/Geist_wght__1") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter:Bold"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: "Inter:Medium"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter:Regular"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter:Semi Bold"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans:Bold"; src: url("https://static.figma.com/font/PlusJakartaSans_wght__2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
+
+@theme {
+  --color-greenstone: #2a5a35;
+  --color-paper: #f6f5f0;
+}
+
+@layer base {
+  html {
+    --u: min(0.0408496732vw, 0.8px);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "Inter:Regular", Arial, sans-serif;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
