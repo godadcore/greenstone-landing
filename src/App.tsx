@@ -111,29 +111,89 @@ export default function App() {
     setNotice(delta > 0 ? `${products[index].short} added to your bag.` : `${products[index].short} removed from your bag.`)
   }
 
-  const navLinks = (links: readonly (readonly [string, string])[]) => links.map(([label, href]) =>
+  useEffect(() => {
+    if (!menu) return
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMenu(false) }
+    const previous = document.body.style.overflow
+    if (!panelOpen) document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", onKey)
+    return () => {
+      if (!panelOpen) document.body.style.overflow = previous
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [menu, panelOpen])
+
+  const closeMenu = () => setMenu(false)
+
+  const navLinks = (links: readonly (readonly [string, string])[], className = "inline-flex min-h-11 items-center hover:underline") => links.map(([label, href]) =>
     href === "#faq"
-      ? <button key={label} type="button" onClick={() => show("faq")} className="inline-flex min-h-11 cursor-pointer items-center hover:underline">FAQ</button>
-      : <a key={label} href={href} onClick={() => setMenu(false)} className="inline-flex min-h-11 items-center hover:underline">{label}</a>,
+      ? <button key={label} type="button" onClick={() => { closeMenu(); show("faq") }} className={`cursor-pointer ${className}`}>FAQ</button>
+      : <a key={label} href={href} onClick={closeMenu} className={className}>{label}</a>,
   )
 
   return (
     <div id="top" className="bg-paper text-[#0b1713]">
-      <header className="relative z-10 bg-white">
-        <div className={`${outer} flex min-h-[72px] flex-wrap items-center justify-between gap-x-4 py-[max(10px,calc(28.9*var(--u)))]`}>
+      <header className="relative z-30 bg-white">
+        <div className={`${outer} flex min-h-[72px] items-center justify-between gap-x-4 py-[max(10px,calc(28.9*var(--u)))]`}>
           <a href="#top" aria-label="Greenstone home" className="inline-flex min-h-11 items-center"><Logo /></a>
           <nav aria-label="Primary" className="hidden items-center gap-[calc(54.4*var(--u))] font-['Inter:Semi_Bold'] text-[max(14px,calc(24*var(--u)))] font-semibold text-greenstone md:flex">{navLinks(navigation)}</nav>
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => show("shop")} className="inline-flex min-h-11 cursor-pointer items-center gap-[max(7px,calc(23.8*var(--u)))] rounded-[max(9px,calc(20*var(--u)))] bg-greenstone px-[max(11px,calc(35.7*var(--u)))] py-2 font-['Inter:Bold'] text-[max(14px,calc(24*var(--u)))] font-bold text-paper hover:bg-[#1b4327]">
               <Icon file="2e4df51afbe87a99.svg" className="w-[max(19px,calc(48*var(--u)))]" /><span className="hidden sm:inline">Shop Pure Moringa</span><span className="sm:hidden">Shop</span>{count > 0 && <span>({count})</span>}
             </button>
-            <button type="button" aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu(!menu)} className="min-h-11 min-w-11 cursor-pointer rounded-lg border border-[#dfe7dd] px-2 text-sm text-greenstone md:hidden">{menu ? "Close" : "Menu"}</button>
+            <button
+              type="button"
+              aria-label={menu ? "Close navigation" : "Open navigation"}
+              aria-expanded={menu}
+              aria-controls="mobile-nav"
+              onClick={() => setMenu(open => !open)}
+              className="relative z-50 flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-lg border border-[#dfe7dd] bg-white text-greenstone md:hidden"
+            >
+              <span className={`block h-[1.5px] w-5 origin-center rounded-full bg-current transition-transform duration-300 ease-out ${menu ? "translate-y-[6.5px] rotate-45" : ""}`} />
+              <span className={`block h-[1.5px] w-5 rounded-full bg-current transition-opacity duration-200 ${menu ? "opacity-0" : "opacity-100"}`} />
+              <span className={`block h-[1.5px] w-5 origin-center rounded-full bg-current transition-transform duration-300 ease-out ${menu ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
+            </button>
           </div>
-          <nav id="mobile-nav" hidden={!menu} aria-label="Mobile" className="w-full text-sm font-semibold text-greenstone md:hidden">
-            <div className="mt-2 flex flex-wrap gap-x-6 border-t border-[#dfe7dd]">{navLinks(navigation)}</div>
-          </nav>
         </div>
       </header>
+
+      <div
+        className={`fixed inset-0 z-40 bg-[#0b1713]/40 transition-opacity duration-300 md:hidden ${menu ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
+        aria-hidden={!menu}
+        onClick={closeMenu}
+      />
+      <aside
+        id="mobile-nav"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
+        className={`fixed inset-y-0 right-0 z-50 flex w-[min(20rem,86vw)] flex-col bg-paper shadow-[-12px_0_40px_rgba(11,23,19,.12)] transition-transform duration-300 ease-out md:hidden ${menu ? "translate-x-0" : "translate-x-full"}`}
+      >
+        <div className="flex items-center justify-between border-b border-[#dfe7dd] px-5 py-4">
+          <Logo />
+          <button
+            type="button"
+            aria-label="Close navigation"
+            onClick={closeMenu}
+            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-[#dfe7dd] text-greenstone"
+          >
+            <span className="relative block h-5 w-5">
+              <span className="absolute top-1/2 left-0 block h-[1.5px] w-5 -translate-y-1/2 rotate-45 rounded-full bg-current" />
+              <span className="absolute top-1/2 left-0 block h-[1.5px] w-5 -translate-y-1/2 -rotate-45 rounded-full bg-current" />
+            </span>
+          </button>
+        </div>
+        <nav className="flex flex-1 flex-col gap-1 px-5 py-6 font-['Inter:Semi_Bold'] text-[1.05rem] font-semibold text-greenstone">
+          {navLinks(navigation, "inline-flex min-h-12 items-center border-b border-[#e8eee6] py-3 tracking-[-.01em] hover:text-[#1b4327]")}
+          <button
+            type="button"
+            onClick={() => { closeMenu(); show("shop") }}
+            className="mt-6 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-[max(9px,calc(20*var(--u)))] bg-greenstone px-5 font-['Inter:Bold'] text-base font-bold text-paper hover:bg-[#1b4327]"
+          >
+            Shop Pure Moringa{count > 0 ? ` (${count})` : ""}
+          </button>
+        </nav>
+      </aside>
 
       <main>
         <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-white px-[7.7%] pt-8 pb-8 lg:h-[calc(1426.922*var(--u))] lg:pt-[calc(95.502*var(--u))] lg:pb-0">
