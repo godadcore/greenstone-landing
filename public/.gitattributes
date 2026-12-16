@@ -1,2 +1,6 @@
-# AgentPlat packages this default favicon directly from source without LFS hydration.
+# Site favicons and public assets must ship as real files (Vercel does not hydrate LFS).
 favicon.png -filter -diff -merge -text
+favicon-32.png -filter -diff -merge -text
+favicon-192.png -filter -diff -merge -text
+favicon-512.png -filter -diff -merge -text
+assets/** -filter -diff -merge -text
